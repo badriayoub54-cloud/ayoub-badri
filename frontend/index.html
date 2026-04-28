@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évaluation de soutenance - Jury</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Évaluation de la soutenance orale</h1>
+        <form id="evaluationForm">
+            <div class="form-group">
+                <label for="note">Note (0-20) :</label>
+                <input type="number" id="note" name="note" step="0.5" min="0" max="20" required>
+            </div>
+            <div class="form-group">
+                <label for="appreciation">Appréciation :</label>
+                <textarea id="appreciation" name="appreciation" rows="4" required></textarea>
+            </div>
+            <button type="submit">Enregistrer l'évaluation</button>
+        </form>
+        <div id="message"></div>
+    </div>
+    <script>
+        document.getElementById('evaluationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const note = document.getElementById('note').value;
+            const appreciation = document.getElementById('appreciation').value;
+            const evaluation = { note, appreciation, date: new Date().toISOString() };
+            localStorage.setItem('evaluation', JSON.stringify(evaluation));
+            document.getElementById('message').innerHTML = '<span class="success">✅ Évaluation enregistrée avec succès !</span>';
+            setTimeout(() => {
+                document.getElementById('message').innerHTML = '';
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
